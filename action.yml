@@ -7,11 +7,12 @@ outputs: {}
 runs:
   using: "composite"
   steps:
-    - shell: bash
+    - shell: "bash"
       run: |
-        TZ='Asia/Bangkok'
+        TZ="Asia/Bangkok"
+        TZ="UTC"
         export TZ
-        DATE=$(date '+%y.%m%d.%H%M%S')
+        DATE=$(date "+%y.%m%d.%H%M%S")
         echo "TZ [$TZ]"
         echo "DATE [$DATE]"
         VERSION=$( echo "$DATE" | sed -e 's/^[0]*//g' -e 's/[.][0]*/./g' )
